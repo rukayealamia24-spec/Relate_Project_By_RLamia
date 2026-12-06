@@ -2,7 +2,7 @@
 
 Feeling lost as a CS undergrad? Don't know where to start or where to focus next? This is a map of how the fields of computer science connect, built as a graph in [Relate by Neo4j](https://relatedb.ai).
 
-![The Visualizer Graph](Screenshots/graph.png)
+![The Visualizer Graph](screenshots/graph.png)
 
 ## Use case
 
