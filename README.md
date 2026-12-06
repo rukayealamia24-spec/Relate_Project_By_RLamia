@@ -16,26 +16,26 @@ The relationships are what matter here, not the list of topics:
 
 ## How do you actually USE this guide?
 
-Run the program and a menu appears. You can:
+Running the program, a menu will appear at the terminal. One can:
 
 1. **Explore a topic.** See what it needs directly, every foundation hiding underneath it, and what learning it unlocks.
 2. **Tell it what you already know** and see what you can start right now and what is one step away.
 3. **See how a field connects to other fields**, through the underlying foundations they share.
-4. **See where a foundation is used**, like Linear Algebra or Discrete Math.
+4. **See where a foundation is used**, like Linear Algebra or Discrete Math or calculus.
 5. **Browse everything.**
 6. **Open the graph in your browser** as an interactive picture you can drag and zoom.
 
 ## How it uses Relate
 
 - **Mode:** directory (the `cs_map_2/` folder in this repo)
-- **Why this mode:** An in-memory graph disappears when the program stops, so nobody could inspect it. A directory is saved on disk, so the same graph can be opened from Python (`project.py`) or from the terminal with `relate -d ./cs_map "..."`. The graph is small, so one folder is plenty.
+- **Why this mode:** An in-memory graph disappears when the program stops, so nobody could inspect it. A directory is saved on disk, so the same graph can be opened from Python (`main.py`) or from the terminal with `relate -d ./cs_map_2 "..."`. The graph is small, so one folder is plenty.
 - **What the graph models:** CS fields, the topics inside them, and the foundations underneath.
   - Nodes: `Field` (7), `Topic` (28), `Foundation` (10)
   - Relationships: `PART_OF` (topic → field, 28 of them) and `REQUIRES` (topic → a foundation or another topic, 59 of them)
 
-**Why a graph and not a list?** The useful answers come from following connections. A question like "what is hiding underneath Operating Systems?" means following chains of any length, which Relate's Cypher queries do in one line (`REQUIRES*1..`). Linear Algebra shows up behind AI and graphics at the same time, and a flat outline can't show that.
+**Why a Graph is preferable to simple line connections in this case?** The answer to this is simple. One foundation contributes to multiple topics and thus to multiple fields. If someone asks "What skills should one learn before switching to Operating Systems?" means there must be some interlinked topics that only graphs can handle. Linear Algebra shows up behind AI and graphics at the same time, and a flat linear connection can't visualize that efficiently.
 
-Example query (the same one the menu runs when you explore Neural Networks):
+Example: (It is the same interpretation that will appear if we explore Neural Networks in the terminal):
 
 ```cypher
 MATCH (:Topic {name: 'Neural Networks'})-[:REQUIRES*1..]->(r:Foundation)
@@ -55,32 +55,19 @@ python3 main.py
 
 Use the number keys to pick from the menu. Choose `6` to draw the graph in your browser (it saves `graph.html` and needs an internet connection to load the drawing library). Choose `0` to quit.
 
-Note: `project.py` deletes and rebuilds `cs_map/` every time it runs, so the data always matches the lists at the top of the script.
+Note: `main.py` deletes and rebuilds `cs_map_2/` every time it runs, so the data always matches the lists at the top of the script.
 
-**Optional: query the saved graph from the terminal.** Install the Relate CLI:
-
-```bash
-curl -sSfL https://relatedb.ai/install.sh | bash
-```
-
-If `relate` isn't found afterward, add `~/.local/bin` to your PATH. Then try:
-
-```bash
-relate -d ./cs_map "MATCH (t:Topic)-[:REQUIRES]->(:Foundation {name: 'Linear Algebra'}) RETURN t.name"
-```
 
 ## Where the data lives
 
-The persistent Relate store is the `cs_map/` folder in this repo. The data it holds comes from the lists at the top of `project.py` (`fields`, `foundations`, and `requires`). Edit those lists to change the map.
+The persistent Relate store is the `cs_map_2/` folder in this repo. The data it holds comes from the lists at the top of `main.py` (`fields`, `foundations`, and `requires`).
 
-## Honest notes
-
-- The connections are my own simplified view of how computer science fits together, not an official curriculum. Some links are debatable, and I'd love to hear where you disagree.
+- The connections are my own vision of how branches of computer science fits together, not the official curriculum. As a beginner myself, I understand there might arise debates regarding these connections.
 - I designed the idea, chose the seven fields, and shaped the connections myself. I used an AI assistant (Claude) to help me debug the code.
 
 ## Links
 
-- Demo video: [add link here]
-- Devpost submission: [add link here]
+- Demo video: [not done yet]
+- Devpost submission: [ not done ]
 
 Built for the [Relate by Neo4j Hackathon](https://relate.devpost.com/).
