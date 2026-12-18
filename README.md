@@ -67,7 +67,7 @@ The persistent Relate store is the `cs_map_2/` folder in this repo. The data it 
 
 ## Links
 
-- Demo video: [not done yet]
-- Devpost submission: [ not done ]
+- Demo video: [https://youtu.be/1gGE8u4C5Rw?si=8fBLVfapykkEhzYR]
+- Devpost submission: [https://devpost.com/software/your-friendly-guide-to-the-world-of-computer-science#updates]
 
 Built for the [Relate by Neo4j Hackathon](https://relate.devpost.com/).
